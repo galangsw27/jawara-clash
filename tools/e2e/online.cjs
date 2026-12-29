@@ -11,6 +11,13 @@ const shots = process.argv[3];
   const open = async (url, { phone = true, noRtc = false } = {}) => {
     const ctx = await browser.newContext(phone ? { viewport: { width: 667, height: 375 }, hasTouch: true, isMobile: true } : { viewport: { width: 800, height: 450 } });
     if (noRtc) await ctx.addInitScript(() => { delete window.RTCPeerConnection; });
+    // Jaringan mesin uji bisa putus sesekali: ambil ulang berkasnya, supaya yang diuji gamenya.
+    if (process.env.GAME_URL) await ctx.route(/^https?:/, async (r) => {
+      if (new URL(r.request().url()).origin !== new URL(URL_).origin) return r.abort();
+      for (let i = 0; ; i++) {
+        try { return await r.fulfill({ response: await r.fetch() }); } catch (e) { if (i === 5) return r.abort().catch(() => undefined); }
+      }
+    });
     const p = await ctx.newPage();
     p.on('pageerror', (e) => { console.log('  ERROR HALAMAN', e.message); process.exitCode = 1; });
     await p.goto(url);
@@ -121,8 +128,10 @@ const shots = process.argv[3];
       const link = await a.evaluate(() => location.href);
       await a.click('#botfirst');
       await at(a, 'fight');
+      // Tulisannya hanya tampil sebentar, jadi ditunggu sejak sebelum teman membuka link
+      const seen = a.waitForFunction(() => document.querySelector('#banner').textContent === 'TEMANMU DATANG!');
       const b = await open(link);
-      await a.waitForFunction(() => document.querySelector('#banner').textContent === 'TEMANMU DATANG!');
+      await seen;
       await at(a, 'select');
       ok('teman datang saat lawan bot', true);
       await Promise.all([at(a, 'fight', 25000), at(b, 'fight', 25000)]);
@@ -131,6 +140,29 @@ const shots = process.argv[3];
       await at(a, 'fight', 10000);
       ok('tuan rumah muat ulang tetap punya room', (await info(a)).me === 0);
     },
+  };
+  // Berkas yang gagal diunduh sekali tidak boleh menghentikan game
+  scenarios.sinyal = async () => {
+    for (const [name, glob] of [['gambar', '**/atlas-*.webp'], ['huruf', '**/*.woff2'], ['program utama', '**/index-*.js'], ['program tambahan', '**/browserAll-*.js']]) {
+      const ctx = await browser.newContext({ viewport: { width: 667, height: 375 } });
+      const p = await ctx.newPage();
+      let cut = 0;
+      await p.route(glob, (r) => (cut++ ? r.continue() : r.abort()));
+      await p.goto(`${URL_}?room=ZZZZ`);
+      const up = await p.waitForFunction(() => window.jawara?.screen === 'notice', null, { timeout: 15000 }).then(() => true, () => false);
+      ok(`sinyal putus saat memuat ${name}`, up && cut > 0, { cut });
+      await ctx.close();
+    }
+    const ctx = await browser.newContext();
+    const p = await ctx.newPage();
+    let loads = 0;
+    p.on('domcontentloaded', () => loads++);
+    await p.route('**/index-*.js', (r) => r.abort());
+    await p.goto(URL_);
+    const told = await p.waitForFunction(() => document.querySelector('#loadmsg').textContent.includes('gagal'), null, { timeout: 15000 }).then(() => true, () => false);
+    await p.waitForTimeout(2500);
+    ok('gagal terus berhenti dengan pesan', told && loads === 3, { loads });
+    await ctx.close();
   };
   const pick = (process.argv[2] || Object.keys(scenarios).join(',')).split(',');
   await Promise.all(pick.map((k) => scenarios[k]().catch((e) => { console.log('GAGAL', k, e.message.slice(0, 400)); process.exitCode = 1; })));

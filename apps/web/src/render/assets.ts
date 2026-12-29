@@ -30,8 +30,15 @@ export const BACK_URL = backUrl;
 
 async function load(url: string): Promise<Texture> {
   const img = new Image();
-  img.src = url;
-  await img.decode();
+  // Sinyal HP bisa putus sesaat: coba lagi sebelum menyerah
+  for (let n = 0; ; n++) {
+    img.src = url;
+    try { await img.decode(); break; } catch (e) {
+      if (n === 3) throw e;
+      await new Promise((r) => setTimeout(r, 400 * 2 ** n));
+      img.removeAttribute('src');
+    }
+  }
   return new Texture({ source: new ImageSource({ resource: img, autoGenerateMipmaps: true, scaleMode: 'linear' }) });
 }
 
