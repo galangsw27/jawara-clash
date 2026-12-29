@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jawara Clash</title>
+<meta name="claude:search" content="Game pertarungan 2D di browser, mirip Brawlhalla atau Smash. Pemain memilih satu dari empat jawara lalu melempar lawan keluar dari Pelataran Monas saat senja. Bisa lawan bot tiga tingkat, latihan, atau berdua di satu keyboard, dengan tombol sentuh di HP.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a1640">
+<link rel="stylesheet" href="/src/ui/style.css">
+</head>
+<body>
+<div id="stage" data-screen="loading">
+  <div id="canvas"></div>
+
+  <div id="hud" class="hud">
+    <div class="plate p1"><button class="face" data-taunt aria-label="Ejek lawan"><img alt=""></button><div class="info"><b class="dmg">0%</b><span class="name"></span></div><div class="stocks"></div></div>
+    <div class="clock"><b id="time">5:00</b><span id="phase"></span></div>
+    <div class="plate p2"><div class="stocks"></div><div class="info"><b class="dmg">0%</b><span class="name"></span></div><div class="face"><img alt=""></div></div>
+    <button id="pause" class="round" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  </div>
+  <div id="banner" aria-live="polite"></div>
+  <div id="tutorial"><p></p><button id="skip">Lewati</button></div>
+
+  <div id="touch">
+    <div id="zone"></div>
+    <div id="stick"><i></i></div>
+    <div class="hintstick">Geser di sini untuk gerak</div>
+    <button class="act pick" data-bits="256"><svg viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Ambil</span></button>
+    <button class="act sig" data-bits="64"><svg viewBox="0 0 24 24"><path d="m12 2 2.6 6.6L21.5 9l-5.3 4.4L18 20.5l-6-3.8-6 3.8 1.8-7.1L2.500 9l6.900-.4z"/></svg><span>Jurus</span></button>
+    <button class="act light" data-bits="32"><svg viewBox="0 0 24 24"><path d="M4 20 17 7m-2-4 6 6M7 13l4 4"/></svg><span>Pukul</span></button>
+    <button class="act dodge" data-bits="128"><svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></svg><span>Hindar</span></button>
+    <button class="act jump" data-bits="16"><svg viewBox="0 0 24 24"><path d="M12 20V5m-7 7 7-7 7 7"/></svg><span>Lompat</span></button>
+  </div>
+
+  <section id="loading" class="screen"><h1>Jawara Clash</h1><p id="loadmsg">Menyiapkan arena...</p></section>
+
+  <section id="menu" class="screen">
+    <div class="col">
+      <h1>Jawara Clash</h1>
+      <p class="lead">Lempar lawanmu keluar dari Pelataran Monas.</p>
+      <button id="play" class="big">Main Sekarang</button>
+      <div class="row">
+        <button id="pick">Pilih Jawara</button>
+        <button id="local" class="desk">2 Pemain</button>
+        <button id="keys">Kontrol</button>
+      </div>
+      <p class="foot"><img id="menuface" alt=""><span id="menuwho"></span></p>
+    </div>
+  </section>
+
+  <section id="select" class="screen">
+    <header><button class="back" data-go="menu" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><h2 id="selecttitle">Pilih jawaramu</h2></header>
+    <div id="cards"></div>
+    <footer>
+      <div id="levels" class="seg" role="group" aria-label="Lawan"></div>
+      <button id="go" class="big">Tarung!</button>
+    </footer>
+  </section>
+
+  <section id="controls" class="screen">
+    <header><button class="back" data-go="menu" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><h2>Kontrol</h2></header>
+    <div class="sheet">
+      <table>
+        <thead><tr><th></th><th>HP</th><th>Pemain 1</th><th>Pemain 2</th></tr></thead>
+        <tbody>
+          <tr><th>Gerak</th><td>Geser jempol kiri</td><td>A S D</td><td>Panah</td></tr>
+          <tr><th>Lompat (3x)</th><td>Lompat</td><td>Spasi atau W</td><td>Panah atas</td></tr>
+          <tr><th>Pukulan ringan</th><td>Pukul</td><td>J</td><td>Titik atau Num 1</td></tr>
+          <tr><th>Jurus berat</th><td>Jurus</td><td>K</td><td>/ atau Num 2</td></tr>
+          <tr><th>Hindar</th><td>Hindar</td><td>L</td><td>Shift kanan atau Num 3</td></tr>
+          <tr><th>Ambil, lempar senjata</th><td>Ambil / Lempar</td><td>H</td><td>Enter</td></tr>
+          <tr><th>Ejek</th><td>Ketuk wajahmu</td><td>U</td><td>Num .</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Tahan samping atau bawah saat memukul untuk jurus yang berbeda.</li>
+        <li>Jurus di udara melontarkanmu ke atas. Pakai untuk pulang ke arena.</li>
+        <li>Tekan bawah di platform untuk turun.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="paused" class="screen modal"><div class="box"><h2>Jeda</h2><button id="resume" class="big">Lanjut</button><div class="row"><button id="mute">Suara: nyala</button><button id="hitbox">Hitbox: mati</button></div><button data-go="menu">Keluar ke menu</button></div></section>
+
+  <section id="result" class="screen"><div class="col"><h2 id="wintext"></h2><p id="winsub"></p><dl id="stats"></dl><button id="again" class="big">Main Lagi</button><div class="row"><button id="change">Ganti Jawara</button><button data-go="menu">Menu</button></div></div></section>
+
+  <div id="turn">Putar HP kamu</div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
