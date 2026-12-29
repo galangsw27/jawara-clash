@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
-/** Alamat game yang dipasang bersama server room. Ganti di sini dan di apps/worker/wrangler.jsonc. */
+/** Alamat game yang dipasang bersama server room. Ganti di sini dan di wrangler.jsonc. */
 const PLAY_URL = 'https://jawhalla.galangsw.ai.id';
 
 /** Judul dan gambar yang muncul saat link dikirim ke WhatsApp. */
