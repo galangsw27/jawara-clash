@@ -1,11 +1,12 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "jawhalla",
-  "main": "src/index.ts",
+  // Harus sama dengan nama Worker di dashboard. Alamat gamenya diatur di routes.
+  "name": "jawara-clash",
+  "main": "apps/worker/src/index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "routes": [{ "pattern": "jawhalla.galangsw.ai.id", "custom_domain": true }],
-  "assets": { "directory": "../web/dist-host", "binding": "ASSETS", "not_found_handling": "none" },
+  "assets": { "directory": "apps/web/dist-host", "binding": "ASSETS", "not_found_handling": "none" },
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "7201", "simple": { "limit": 40, "period": 60 } }]

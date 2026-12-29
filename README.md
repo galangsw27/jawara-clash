@@ -26,12 +26,13 @@ Di dashboard Cloudflare: Workers & Pages, Create, lalu impor repo ini dengan isi
 
 | Isian | Nilai |
 | --- | --- |
-| Nama Worker | `jawhalla` |
+| Nama Worker | `jawara-clash` |
 | Build command | `pnpm -w run build:host` |
+| Branch | `main` |
 | Deploy command | `npx wrangler deploy` (bawaan) |
-| Root directory | `/apps/worker` |
+| Root directory | `/` |
 
-Subdomain diatur di `apps/worker/wrangler.jsonc` dan dibuat otomatis saat pertama kali dipasang.
+Subdomain diatur di `wrangler.jsonc` dan dibuat otomatis saat pertama kali dipasang.
 
 ## Kontrol
 

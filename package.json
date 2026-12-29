@@ -7,8 +7,8 @@
     "dev": "pnpm --filter @jawara/web dev",
     "build": "pnpm --filter @jawara/web build",
     "build:host": "pnpm --filter @jawara/web build:host",
-    "online": "pnpm build:host && pnpm --filter @jawara/worker dev",
-    "deploy": "pnpm build:host && pnpm --filter @jawara/worker run deploy",
+    "online": "pnpm build:host && wrangler dev --port 8787",
+    "deploy": "pnpm build:host && wrangler deploy",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/worker/tsconfig.json",
     "test": "vitest run",
     "balance:ko": "tsx tools/balance/ko.ts",
@@ -20,7 +20,8 @@
     "typescript": "^5.9.0",
     "vite": "^8.4.6",
     "vite-plugin-singlefile": "^2.3.4",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
     "@jawara/sim": "workspace:*",
