@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build"
+    "build": "vite build",
+    "build:host": "vite build --mode host"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^6.0.1",
     "@fontsource/lilita-one": "^6.0.0",
     "@jawara/bot": "workspace:*",
     "@jawara/sim": "workspace:*",
-    "pixi.js": "^8.24.0"
+    "pixi.js": "^8.24.0",
+    "@jawara/net": "workspace:*"
   }
 }

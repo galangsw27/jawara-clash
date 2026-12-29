@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Jawara Clash</title>
+<title>Jawhalla</title>
 <meta name="claude:search" content="Game pertarungan 2D di browser, mirip Brawlhalla atau Smash. Pemain memilih satu dari empat jawara lalu melempar lawan keluar dari Pelataran Monas saat senja. Bisa lawan bot tiga tingkat, latihan, atau berdua di satu keyboard, dengan tombol sentuh di HP.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2a1640">
@@ -15,7 +15,8 @@
   <div id="hud" class="hud">
     <div class="plate p1"><button class="face" data-taunt aria-label="Ejek lawan"><img alt=""></button><div class="info"><b class="dmg">0%</b><span class="name"></span></div><div class="stocks"></div></div>
     <div class="clock"><b id="time">5:00</b><span id="phase"></span></div>
-    <div class="plate p2"><div class="stocks"></div><div class="info"><b class="dmg">0%</b><span class="name"></span></div><div class="face"><img alt=""></div></div>
+    <div class="plate p2"><div class="stocks"></div><div class="info"><b class="dmg">0%</b><span class="name"></span></div><button class="face" data-taunt aria-label="Ejek lawan"><img alt=""></button></div>
+    <p id="waitmsg" role="status"></p>
     <button id="pause" class="round" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
   </div>
   <div id="banner" aria-live="polite"></div>
@@ -32,13 +33,14 @@
     <button class="act jump" data-bits="16"><svg viewBox="0 0 24 24"><path d="M12 20V5m-7 7 7-7 7 7"/></svg><span>Lompat</span></button>
   </div>
 
-  <section id="loading" class="screen"><h1>Jawara Clash</h1><p id="loadmsg">Menyiapkan arena...</p></section>
+  <section id="loading" class="screen"><h1>Jawhalla</h1><p id="loadmsg">Menyiapkan arena...</p></section>
 
   <section id="menu" class="screen">
     <div class="col">
-      <h1>Jawara Clash</h1>
+      <h1>Jawhalla</h1>
       <p class="lead">Lempar lawanmu keluar dari Pelataran Monas.</p>
       <button id="play" class="big">Main Sekarang</button>
+      <button id="invite" class="big second">Ajak Teman</button>
       <div class="row">
         <button id="pick">Pilih Jawara</button>
         <button id="local" class="desk">2 Pemain</button>
@@ -53,9 +55,23 @@
     <div id="cards"></div>
     <footer>
       <div id="levels" class="seg" role="group" aria-label="Lawan"></div>
+      <p id="lobbyinfo" role="status"></p>
       <button id="go" class="big">Tarung!</button>
     </footer>
   </section>
+
+  <section id="wait" class="screen">
+    <header><button class="back" data-go="menu" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><h2 id="waittitle">Ajak teman</h2></header>
+    <div class="col">
+      <p id="waitlead" class="lead">Kirim link ini. Begitu temanmu buka, kalian langsung ketemu.</p>
+      <p id="code" aria-label="Kode room"></p>
+      <div class="row" id="sharerow"><button id="share" class="big">Kirim Link</button><button id="copy">Salin link</button></div>
+      <p id="waitstate" role="status"></p>
+      <button id="botfirst">Lawan bot dulu</button>
+    </div>
+  </section>
+
+  <section id="notice" class="screen modal"><div class="box"><h2 id="noticetitle"></h2><p id="noticetext"></p><button id="newroom" class="big">Bikin Room Sendiri</button><button id="noticebot">Lawan bot</button></div></section>
 
   <section id="controls" class="screen">
     <header><button class="back" data-go="menu" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><h2>Kontrol</h2></header>
@@ -80,7 +96,7 @@
     </div>
   </section>
 
-  <section id="paused" class="screen modal"><div class="box"><h2>Jeda</h2><button id="resume" class="big">Lanjut</button><div class="row"><button id="mute">Suara: nyala</button><button id="hitbox">Hitbox: mati</button></div><button data-go="menu">Keluar ke menu</button></div></section>
+  <section id="paused" class="screen modal"><div class="box"><h2 id="pausetitle">Jeda</h2><button id="resume" class="big">Lanjut</button><div class="row"><button id="mute">Suara: nyala</button><button id="hitbox">Hitbox: mati</button></div><button data-go="menu">Keluar ke menu</button></div></section>
 
   <section id="result" class="screen"><div class="col"><h2 id="wintext"></h2><p id="winsub"></p><dl id="stats"></dl><button id="again" class="big">Main Lagi</button><div class="row"><button id="change">Ganti Jawara</button><button data-go="menu">Menu</button></div></div></section>
 

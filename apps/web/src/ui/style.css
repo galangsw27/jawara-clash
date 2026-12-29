@@ -22,11 +22,12 @@ button { font: 700 18px/1 'Barlow Condensed', 'Arial Narrow', sans-serif; color:
 button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 button:focus-visible { outline: 3px solid var(--p1); outline-offset: 2px; }
 .big { font: 400 25px/1 var(--big); background: var(--gold); min-height: 58px; padding: 0 28px; }
+#invite { background: var(--ember); }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* Layar */
 .screen { position: absolute; inset: 0; display: none; padding: calc(14px + var(--st)) calc(22px + var(--sr)) calc(14px + var(--sb)) calc(22px + var(--sl)); }
-#stage[data-screen=loading] #loading, #stage[data-screen=menu] #menu, #stage[data-screen=select] #select, #stage[data-screen=controls] #controls, #stage[data-screen=paused] #paused, #stage[data-screen=result] #result { display: flex; }
+#stage[data-screen=loading] #loading, #stage[data-screen=menu] #menu, #stage[data-screen=select] #select, #stage[data-screen=controls] #controls, #stage[data-screen=paused] #paused, #stage[data-screen=result] #result, #stage[data-screen=wait] #wait, #stage[data-screen=notice] #notice { display: flex; }
 #loading { flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--night); }
 .col { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 h1 { font-size: clamp(46px, 15cqh, 104px); color: var(--gold); -webkit-text-stroke-width: 10px; }
@@ -72,7 +73,18 @@ tbody th { color: var(--gold); font-weight: 700; }
 #stats { display: flex; gap: 22px; }
 #stats dt { font-size: 15px; } #stats dd { margin: 0; font: 400 24px/1.1 var(--big); }
 
+#wait { flex-direction: column; gap: clamp(6px, 3cqh, 22px); background: linear-gradient(90deg, #1b0f26f2 0, #2a1640e6 45%, #2a164033 85%); }
+#wait .col { gap: clamp(7px, 3cqh, 18px); }
+#code { font: 400 clamp(54px, 21cqh, 120px)/1 var(--big); color: var(--gold); letter-spacing: .1em; paint-order: stroke fill; -webkit-text-stroke: 10px var(--ink); -webkit-user-select: text; user-select: text; }
+#waitstate { font-size: 18px; }
+#lobbyinfo { font-size: 20px; display: none; }
+#select.online #levels { display: none; } #select.online #lobbyinfo { display: block; }
+button:disabled { opacity: .5; }
+#notice .box { max-width: 420px; }
+
 /* HUD */
+#waitmsg { position: absolute; left: 50%; top: 40%; translate: -50% 0; background: var(--ink); padding: 10px 20px; border-radius: 14px; font-size: 22px; display: none; }
+#waitmsg.on { display: block; }
 .hud, #touch, #tutorial { display: none; }
 #stage[data-screen=fight] .hud, #stage[data-screen=paused] .hud { display: block; }
 .plate { position: absolute; top: calc(8px + var(--st)); display: flex; align-items: center; gap: 9px; }

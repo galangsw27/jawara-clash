@@ -1,8 +1,8 @@
-# Jawara Clash (Working Title) — Game Design Document (GDD) MVP v1.1
+# Jawhalla — Game Design Document (GDD) MVP v1.1
 
 | Metadata Proyek | Spesifikasi Resmi |
 | --- | --- |
-| **Judul Kerja** | Jawara Clash *(Alternatif sementara: Laga Nusantara / Tebas Merdeka)* |
+| **Judul** | Jawhalla (dipilih 29 Desember 2026; judul kerja sebelumnya Jawara Clash). Merek dan domain belum dicek. |
 | **Versi Dokumen** | v1.1, MVP Specification (29 Desember 2026). Menggantikan v1.0. |
 | **Genre** | 2D Platform Fighter (Online PvP 1v1 Rollback Netcode) |
 | **Platform Target** | Web Browser Desktop & Mobile (Zero-Install Universal Link) |

@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "pnpm --filter @jawara/web dev",
     "build": "pnpm --filter @jawara/web build",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:host": "pnpm --filter @jawara/web build:host",
+    "online": "pnpm build:host && pnpm --filter @jawara/worker dev",
+    "deploy": "pnpm build:host && pnpm --filter @jawara/worker run deploy",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/worker/tsconfig.json",
     "test": "vitest run",
     "balance:ko": "tsx tools/balance/ko.ts",
     "balance:duel": "tsx tools/balance/duel.ts"
@@ -21,6 +24,7 @@
   },
   "dependencies": {
     "@jawara/sim": "workspace:*",
-    "@jawara/bot": "workspace:*"
+    "@jawara/bot": "workspace:*",
+    "@jawara/net": "workspace:*"
   }
 }
