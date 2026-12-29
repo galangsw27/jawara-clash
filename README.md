@@ -13,12 +13,25 @@ pnpm install
 pnpm dev        # buka alamat yang muncul, bisa dari HP di Wi-Fi yang sama
 pnpm build      # hasilnya satu file: apps/web/dist/index.html, tanpa main online
 pnpm online     # game dan server room di http://localhost:8787
-pnpm deploy     # pasang ke Cloudflare (perlu `wrangler login`)
+pnpm run deploy  # pasang ke Cloudflare (perlu `wrangler login`)
 pnpm test
 pnpm typecheck
 ```
 
 Tambahkan `?touch` di alamat untuk memunculkan tombol sentuh di desktop, atau `?hash` untuk mencocokkan hasil simulasi antar browser.
+
+## Memasang dari Cloudflare tanpa terminal
+
+Di dashboard Cloudflare: Workers & Pages, Create, lalu impor repo ini dengan isian berikut. Setelah itu setiap push ke branch yang dipilih langsung terpasang.
+
+| Isian | Nilai |
+| --- | --- |
+| Nama Worker | `jawhalla` |
+| Build command | `pnpm build:host` |
+| Deploy command | `pnpm --filter @jawara/worker run deploy` |
+| Root directory | `/` |
+
+Subdomain diatur di `apps/worker/wrangler.jsonc` dan dibuat otomatis saat pertama kali dipasang.
 
 ## Kontrol
 
