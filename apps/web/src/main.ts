@@ -13,6 +13,10 @@ import { afterMatch, save, store } from './save.ts';
 import { Tutorial } from './tutorial.ts';
 
 type Mode = 'demo' | 'bot' | 'train' | 'local' | 'online';
+declare global {
+  /** Dari vite.config.ts, hanya di versi online: muat ulang halaman paling banyak dua kali. */
+  interface Window { bootRetry?: (done?: boolean) => boolean }
+}
 type Screen = 'loading' | 'menu' | 'select' | 'controls' | 'fight' | 'paused' | 'result' | 'wait' | 'notice';
 const TICK = 1 / 60;
 const KO_LINES = ['KO!', 'PULANG!', 'KENA MENTAL!', 'PARKIR DI LUAR!'];
@@ -657,8 +661,10 @@ async function boot(): Promise<void> {
   }
   await Promise.all([
     scene.init($('#canvas')), loadAssets(),
-    document.fonts.load('40px "Lilita One"'), document.fonts.load('700 17px "Barlow Condensed"'),
+    // Tanpa huruf khusus game tetap bisa dimainkan
+    ...['40px "Lilita One"', '700 17px "Barlow Condensed"'].map((f) => document.fonts.load(f).catch(() => [])),
   ]);
+  window.bootRetry?.(true);
   scene.build();
   buildUi();
   layout();
@@ -676,6 +682,7 @@ async function boot(): Promise<void> {
 }
 boot().catch((e: unknown) => {
   console.error(e);
+  if (window.bootRetry?.()) return;
   $('#loadmsg').textContent = 'Game gagal dimuat. Coba muat ulang, atau buka di Chrome atau Safari versi terbaru.';
 });
 // Untuk uji otomatis dan pemeriksaan di konsol
